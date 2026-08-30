@@ -140,6 +140,16 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
     };
   }, [city.id]);
 
+  // 1.5 Smoothly fly map to city/village center coordinates when location updates
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !city.center) return;
+    map.flyTo([city.center.lat, city.center.lng], city.zoom || 14, {
+      duration: 1.5,
+      easeLinearity: 0.25,
+    });
+  }, [city.center.lat, city.center.lng, city.zoom]);
+
   // 2. Change Basemap Tile Layer dynamically
   useEffect(() => {
     const map = mapInstanceRef.current;
