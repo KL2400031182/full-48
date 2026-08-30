@@ -1,0 +1,6 @@
+{
+  "name": "Tourist Safety Intelligence",
+  "description": "AI-powered personal safety layer for travelers offering real-time risk zone maps, scam alerts, safe route comparison, emergency response, and localized language assistance.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

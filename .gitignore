@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+target/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+*.zip
+.classpath
+.project
+.settings/
+.idea/
+*.class
