@@ -140,27 +140,28 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenProfile}
-                className="flex items-center gap-2 p-1.5 pr-3 rounded-xl bg-slate-800/90 hover:bg-slate-750 border border-slate-700/80 text-left transition-all cursor-pointer group"
-                title="View JWT Security & Profile"
+                className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-emerald-500/50 text-left transition-all cursor-pointer group shadow-md shrink-0"
+                title="Click to view User Profile & Security Details"
               >
-                <div className="relative">
+                <div className="relative shrink-0">
                   <img
                     src={currentUser.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'}
                     alt={currentUser.name}
-                    className="h-8 w-8 rounded-lg object-cover border border-emerald-500/60"
+                    className="h-8 w-8 rounded-lg object-cover border-2 border-emerald-400/80 shadow-sm"
                     referrerPolicy="no-referrer"
                   />
-                  <span className="absolute -bottom-1 -right-1 text-[9px] leading-none">
+                  <span className="absolute -bottom-1 -right-1 text-[10px] leading-none bg-slate-900 rounded-full p-0.5 border border-slate-700">
                     {currentUser.devicePlatform === 'android' ? '🤖' : '🍏'}
                   </span>
                 </div>
-                <div className="hidden sm:block leading-tight">
-                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 flex items-center gap-1">
-                    <span>{currentUser.name.split(' ')[0]}</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                <div className="flex flex-col justify-center leading-none">
+                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 flex items-center gap-1.5">
+                    <span className="truncate max-w-[90px]">{currentUser.name}</span>
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 inline-block animate-pulse shadow-sm shadow-emerald-400"></span>
                   </div>
-                  <div className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
-                    <Lock className="h-2.5 w-2.5" /> JWT Active
+                  <div className="text-[10px] text-emerald-400 font-mono font-semibold flex items-center gap-1 mt-0.5">
+                    <Lock className="h-3 w-3 text-emerald-400" />
+                    <span>JWT Active</span>
                   </div>
                 </div>
               </button>
